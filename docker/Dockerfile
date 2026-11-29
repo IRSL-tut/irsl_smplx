@@ -1,4 +1,4 @@
-FROM repo.irsl.eiiris.tut.ac.jp/irsl_system:24.04_jazzy
+FROM repo.irsl.eiiris.tut.ac.jp/irsl_system_devel:24.04_jazzy
 
 WORKDIR /
 
