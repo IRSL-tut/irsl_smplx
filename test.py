@@ -34,9 +34,14 @@ for idx in range(8):
 
 from irsl_robots.hrp4c_model import HRP4C
 
+./docker/irsl_docker_irsl_system/run.sh --no-gpu -w $(pwd) --image smplx
+source /irsl_venv/bin/activate
+
+def objective(param):
+    <比較>
+
 import numpy as np
 from scipy.optimize import minimize
-
 
 # 例: 2変数関数の最小化（勾配の定義は不要）
 def objective(x):
