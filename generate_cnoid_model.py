@@ -2,6 +2,8 @@ import pickle
 import copy
 import numpy as np
 
+from math import pi as PI
+
 _template_ = {
     'node': None,
     'type': 'link',
@@ -170,7 +172,7 @@ def generate_list(joint_pos, withHand=True, storeFile=None):
 
     if not withHand:
         lst = [
-            *pelvis, ## root geom?
+            *_pelvis_, ## root geom?
             [*lleg],
             [*rleg],
             [*torso,
@@ -285,7 +287,7 @@ def generate_list(joint_pos, withHand=True, storeFile=None):
     r_hand.append(r_thumb)
 
     lst = [
-        *pelvis,
+        *_pelvis_,
         [*lleg],
         [*rleg],
         [*torso,
@@ -306,7 +308,7 @@ import irsl_cnoid.robot_graph.robot_graph as mrg
 def generate_robot_from_list(lst, simple=False, joint_scale=0.14, link_scale=0.16, joint_small_scale=0.04, link_small_scale=0.06, fileName=None, name=None):
     gg = mrg.RobotTree.generate_from_list(lst, add_root=False)
     gg.update_coords()
-    if not simple:
+    if simple:
         gg.add_geometries_for_joints(scale=joint_scale)
         gg.add_geometries_for_links(scale=link_scale)
     else:
@@ -332,7 +334,7 @@ def generate_robot_from_list(lst, simple=False, joint_scale=0.14, link_scale=0.1
         #tmp_set = set(_tmp)
         #small_set = small_set.union(tmp_set)
         small_set = set(_tmp)
-        larget_set = node_set.difference(small_set)
+        large_set = node_set.difference(small_set)
         ##
         gg.add_geometries_for_joints(scale=joint_scale,      white_list=list(large_set))
         gg.add_geometries_for_links (scale=link_scale,       white_list=list(large_set))

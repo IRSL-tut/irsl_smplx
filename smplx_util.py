@@ -1,5 +1,6 @@
 import torch
 import smplx
+import numpy
 from smplx.joint_names import JOINT_NAMES
 # scipy
 from scipy.spatial.transform import Rotation as R
@@ -203,20 +204,26 @@ def getLeftHand(robot):
 #>53: right_thumb2
 #>54: right_thumb3
 
+_x_inv_ = numpy.array([-1., 1., 1.], dtype='float32')
 def getHip(joint_pos):
-    return (joint_pos[1] + joint_pos[2])*0.5
+    return (joint_pos[1] + joint_pos[2] * _x_inv_)*0.5
 def getKnee(joint_pos):
-    return (joint_pos[4] + joint_pos[5])*0.5
+    return (joint_pos[4] + joint_pos[5] * _x_inv_)*0.5
 def getAnkle(joint_pos):
-    return (joint_pos[7] + joint_pos[8])*0.5
+    return (joint_pos[7] + joint_pos[8] * _x_inv_)*0.5
 def getCollar(joint_pos):
-    return (joint_pos[13] + joint_pos[14])*0.5
+    return (joint_pos[13] + joint_pos[14] * _x_inv_)*0.5
 def getShoulder(joint_pos):
-    return (joint_pos[16] + joint_pos[17])*0.5
+    return (joint_pos[16] + joint_pos[17] * _x_inv_)*0.5
 def getElbow(joint_pos):
-    return (joint_pos[18] + joint_pos[19])*0.5
+    return (joint_pos[18] + joint_pos[19] * _x_inv_)*0.5
 def getWrist(joint_pos):
-    return (joint_pos[20] + joint_pos[21])*0.5
+    return (joint_pos[20] + joint_pos[21] * _x_inv_)*0.5
+
+def getNeck(joint_pos):
+    return joint_pos[12]
+def getHead(joint_pos):
+    return joint_pos[15]
 #>1: left_hip
 #>4: left_knee
 #>7: left_ankle
